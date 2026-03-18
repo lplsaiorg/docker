@@ -1,0 +1,490 @@
+{
+    "UISetting": {
+        "common": {
+            "DetectorToCategory": [
+                [
+                    "defect1",
+                    "defect2",
+                    "defect3",
+                    "defect4"
+                ],
+                [
+                    "defect1",
+                    "defect2",
+                    "defect3",
+                    "defect4"
+                ],
+                [
+                    "defect1",
+                    "defect2",
+                    "defect3",
+                    "defect4"
+                ],
+                [
+                    "defect1",
+                    "defect2",
+                    "defect3",
+                    "defect4"
+                ]
+            ],
+            "logoName": "/opt/laplace.jpg",
+            "projectName": "花篮",
+            "defaultLoginAccount": "opr",
+            "defaultLoginRole": "Operator",
+            "passwordExpireInDays": 90,
+            "fullscreenInterval": 1000,
+            "cameraNumber": 3,
+            "defectNumber": 3,
+            "innerOpen": [
+                "plc",
+                "common"
+            ],
+            "autoLoginDefault": true
+        },
+        "operation": {
+            "runAfterLogin": true,
+            "runFromSetup": true,
+            "showPurge": true,
+            "checkModeType": [
+                {
+                    "title": "检测",
+                    "value": 0
+                },
+                {
+                    "title": "空跑",
+                    "value": 1
+                }
+            ],
+            "showCheck": true,
+            "showDefectAlways": true,
+            "showAllDefectTotal": true,
+            "hideSpeed": false,
+            "historyNg": {
+                "show": false,
+                "splitToCamera": false,
+                "direction": "y",
+                "num": 1,
+                "size": 50,
+                "imgErrorGap": 1000
+            }
+        },
+        "report": {
+            "enableExportBatchSummariesToPdf": true,
+            "enableSaveFileDirectly": true,
+            "useTimestampedFilename": true,
+            "includeOkCountInRatioReport": true
+        },
+        "history": {
+            "imgDirs": [
+                {
+                    "title": "结果图像",
+                    "path": "/opt/history/resultImage/bad",
+                    "asDefault": true
+                }
+            ]
+        },
+        "setup": {
+            "flawParams-0": [
+                {
+                    "id": "parms_group1",
+                    "name": "检测参数",
+                    "params": [
+                        {
+                            "index": 1,
+                            "id": "parms_item1",
+                            "name": "混料检测",
+                            "paramsList": [
+                                {
+                                    "index": 2,
+                                    "id": "minNeituoHeight",
+                                    "name": "内托最小高度",
+                                    "showType": "input",
+                                    "type": "int"
+                                },
+                                {
+                                    "index": 3,
+                                    "id": "maxNeituoHeight",
+                                    "name": "内托最大高度",
+                                    "showType": "input",
+                                    "type": "int"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "flawParams-1": [
+                {
+                    "id": "parms_group1",
+                    "name": "检测参数",
+                    "params": [
+                        {
+                            "index": 1,
+                            "id": "parms_item1",
+                            "name": "混料检测",
+                            "paramsList": [
+                                {
+                                    "index": 2,
+                                    "id": "minNeituoHeight",
+                                    "name": "内托最小高度",
+                                    "showType": "input",
+                                    "type": "int"
+                                },
+                                {
+                                    "index": 3,
+                                    "id": "maxNeituoHeight",
+                                    "name": "内托最大高度",
+                                    "showType": "input",
+                                    "type": "int"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "flawParams-2": [
+                {
+                    "id": "parms_group1",
+                    "name": "检测参数",
+                    "params": [
+                        {
+                            "index": 1,
+                            "id": "parms_item1",
+                            "name": "混料检测",
+                            "paramsList": [
+                                {
+                                    "index": 2,
+                                    "id": "minNeituoHeight",
+                                    "name": "内托最小高度",
+                                    "showType": "input",
+                                    "type": "int"
+                                },
+                                {
+                                    "index": 3,
+                                    "id": "maxNeituoHeight",
+                                    "name": "内托最大高度",
+                                    "showType": "input",
+                                    "type": "int"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "flawParams-3": [
+                {
+                    "id": "parms_group1",
+                    "name": "检测参数",
+                    "params": [
+                        {
+                            "index": 1,
+                            "id": "parms_item1",
+                            "name": "混料检测",
+                            "paramsList": [
+                                {
+                                    "index": 2,
+                                    "id": "minNeituoHeight",
+                                    "name": "内托最小高度",
+                                    "showType": "input",
+                                    "type": "int"
+                                },
+                                {
+                                    "index": 3,
+                                    "id": "maxNeituoHeight",
+                                    "name": "内托最大高度",
+                                    "showType": "input",
+                                    "type": "int"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "cameraParams-0": [
+                {
+                    "index": 4,
+                    "id": "exposure",
+                    "title": "曝光",
+                    "showType": "slide",
+                    "step": 1,
+                    "range": [
+                        100,
+                        10000
+                    ]
+                },
+                {
+                    "index": 5,
+                    "id": "gain",
+                    "title": "增益",
+                    "showType": "slide",
+                    "type": "int",
+                    "step": 1,
+                    "range": [
+                        0,
+                        40
+                    ]
+                },
+                {
+                    "index": 6,
+                    "id": "gammaEnable",
+                    "title": "伽马使能",
+                    "showType": "switch"
+                },
+                {
+                    "index": 7,
+                    "id": "gammaValue",
+                    "title": "伽马值",
+                    "showType": "slide",
+                    "type": "float",
+                    "precision": 1,
+                    "step": 0.1,
+                    "range": [
+                        0,
+                        10
+                    ]
+                }
+            ],
+            "plcParams": [
+                {
+                    "index": 8,
+                    "id": "board1_triger_dis",
+                    "title": "工位1触发距离mm"
+                },
+                {
+                    "index": 9,
+                    "id": "purge_dis",
+                    "title": "PLC剔除距离mm"
+                },
+                {
+                    "index": 10,
+                    "id": "purge_delay",
+                    "title": "PLC剔除延时ms"
+                },
+                {
+                    "index": 11,
+                    "id": "blow_delay",
+                    "title": "PLC吹气延时ms"
+                }
+            ],
+            "commonParams": [
+                {
+                    "index": 12,
+                    "id": "num",
+                    "title": "存图数量"
+                }
+            ],
+            "draw": {
+                "startIndex": 110,
+                "maxLimit": [
+                    1,
+                    1
+                ],
+                "minLimit": [
+                    0,
+                    0
+                ],
+                "types": [
+                    "检测框",
+                    "屏蔽框"
+                ]
+            },
+            "showPreview": true,
+            "showUpdate": true,
+            "reloadAfterUpdate": true
+        },
+        "i18n": {
+            "chn": {
+                "common": {
+                    "label": {
+                        "all": "所有",
+                        "defect1": "崩边",
+                        "defect2": "碎片",
+                        "defect3": "隐裂",
+                        "defect4": "其它",
+                        "workstation-1": "A1工位",
+                        "workstation-2": "A2工位",
+                        "workstation-3": "B1工位",
+                        "workstation-4": "B2工位",
+                        "workstation-1-camera-1": "(外)",
+                        "workstation-2-camera-1": "(内)",
+                        "workstation-3-camera-1": "(外)",
+                        "workstation-4-camera-1": "(内)"
+                    }
+                },
+                "operation": {
+                    "label": {
+                        "production": "总产量:"
+                    }
+                }
+            },
+            "eng": {
+                "common": {
+                    "label": {
+                        "all": "All",
+                        "defect1": "chipped",
+                        "defect2": "shattered",
+                        "defect3": "hidden scratch",
+                        "defect4": "others"
+                    }
+                },
+                "operation": {
+                    "label": {
+                        "production": "Production:"
+                    }
+                }
+            }
+        }
+    },
+    "CAMERA_IMAGE_DRAW_SCALE": [
+        0.2, 0.2, 0.2, 0.2
+    ],
+    "CAMERA_IMAGE_DRAW_THICKNESS": [
+        50, 50, 50, 50
+    ],
+    "CAMERA_IMAGE_DRAW_TEXT_POS_X": [
+        300, 300, 300, 300
+    ],
+    "CAMERA_IMAGE_DRAW_TEXT_POS_Y": [
+        300, 300, 300, 300
+    ],
+    "CAMERA_IMAGE_DRAW_TEXT_FONT_SCALE": [
+        5, 5, 5, 5
+    ],
+    "IS_NEED_SAVE_SOURCE_IMAGE_IN_APP": true,
+    "IS_SAVE_RESIZE_RESULT_IMAGE": false,
+    "IS_NEED_SAVE_OK_RESULT_IMAGE": false,
+    "IS_USE_MULTI_THREAD_PER_CAMERA": true,
+    "IS_NEED_HANGUP_IMAGE_SAVE_THREAD_BEFORE_IMAGE_PROCESS": true,
+    "MAX_BUFFER_IMAGE_SAVE_NUM": 10,
+    "IS_COUNT_MULTI_DEFECTS_PER_TARGET": true,
+    "IS_ENABLE_HEART_BEAT_SIGNAL_CHECK": false,
+    "IS_ENABLE_SEND_SIGNAL_IN_MOCK_VIDEO": false,
+    "HEART_BEAT_SIGNAL_TIME_INTERVAL_MS": 300,
+    "ALGO_LIB_TYPE": "split_hid",
+    "PLC_MODBUS_TCP_IP": "",
+    "PLC_MODBUS_TCP_PORT": 502,
+    "PLC_MODBUS_TCP_TIMEOUT": 200000,
+    "PLC_MODBUS_TCP_OK_RESULT_VALUE": 2,
+    "PLC_MODBUS_TCP_NG_RESULT_VALUE": 1,
+    "PLC_MODBUS_TCP_HEART_BEAT_ADDR": 1002,
+    "PLC_MODBUS_TCP_CAMERA_INPUT_REGISTER_ADDRESS": [1501, 1501, 1501, 1501],
+    "PLC_MODBUS_TCP_CAMERA_RESULT_REGISTER_ADDRESS": [1500, 1500, 1500, 1500],
+    "PLC_MODBUS_TCP_TOTAL_NUM_COUNT_ADDRESS": 1001,
+    "PLC_MODBUS_TCP_TOTAL_DEFECT_COUNT_ADDRESS": 1003,
+    "PLC_MODBUS_TCP_TRIGGER_ADDRESS": 1000,
+    "PLC_MODBUS_TCP_HEART_BEAT_ADDRESS": 1501,
+    "BOARD_APP_TO_REAL": [0, 0, 0, 0],
+    "CAMERA_NAME": ["HIK-LINER", "HIK-LINER", "HIK-LINER", "HIK-LINER"],
+    "CAMERA_TOTAL_IMAGES": [1, 1, 1, 1],
+    "CAMERA_OFFSET_X": [0, 0, 0, 0],
+    "CAMERA_OFFSET_Y": [0, 0, 0, 0],
+    "CAMERA_GAMMA": [0, 0, 0, 0],
+    "CAMERA_GAIN": [0, 0, 0, 0],
+    "CAMERA_LINE_DEBOUNCER_TIME": [50, 50, 50, 50],
+    "MOCK_VIDEO_PATH": "/opt/video/",
+    "_MOCK_VIDEO_FILES": ["loc_clean.aiv", "loc_clean.aiv", "loc_clean.avi", "loc_clean.avi"],
+    "MOCK_VIDEO_FILES": ["split4/split_hid/cam0", "split4/split_hid/cam1", "split4/split_hid/cam2", "split4/split_hid/cam3"],
+    "MOCK_TYPE": "MockDirectory",
+    "MOCK_VIDEO_FILE_TYPE": [".png", ".png", ".png", ".png"],
+    
+    "SKIP_PLC_TRIGGER_SIGNAL_CHECK": [false, false, false, false],
+    "PLC_TRIGGER_IP": ["192.168.40.50", "192.168.40.50", "192.168.40.50", "192.168.40.50"],
+    "_PLC_TRIGGER_IP": ["0.0.0.0", "0.0.0.0", "0.0.0.0", "0.0.0.0"],
+    "PLC_TRIGGER_PORT": [3011, 3012, 3013, 3014],
+    "_PLC_TRIGGER_PORT": [9100, 9101, 9111, 9112],
+    "PLC_SEND_RECV_TIMEOUT": [1000, 1000, 1000, 1000],
+    "PLC_TCP_TRIGGER_SIGNAL_VALUE": ["", "", "", ""],
+    "_PLC_TCP_TRIGGER_SIGNAL_VALUE": ["#C40,100#", "", "", ""],
+    "PLC_TRIGGER_SIGNAL_INCLUDE_ID": [true, true, true, true],
+    "PLC_TRIGGER_SIGNAL_SPLIT_CHAR": [",", ",", ",", ","],
+    "USE_MOCK_RESULT_MESSAGE": [false, false, false, false],
+    "_PREFIX_OF_RESULT_MESSAGE": ["@C40", "", "", ""],
+    "PREFIX_OF_RESULT_MESSAGE": ["@C40", "@C40", "@C40", "@C40"],
+    "SUFFIX_OF_RESULT_MESSAGE": ["#", "#", "#", "#"],
+    "PLC_TCP_TRIGGER_FINISH_SIGNAL_VALUE": ["", "", "", ""],
+    "PLC_MOCK_RESULT_MESSAGE": ["@C40,100,101,1,1#", "@C40,100,101,1,1#", "@C40,100,101,1,1#", "@C40,100,101,1,1#"],
+    "_CAMERA_TIMEOUT": [50, 50, 50, 50],
+    "_MOCK_TYPE": "MockDirectory",
+    "_MOCK_VIDEO_FILE_TYPE": [".png", ".png", ".png", ".png"],
+    
+    "MOCK_VIDEO_FRAME_TIME_INTERVAL_MS": 1000,
+    "CAMERA_IP": ["192.168.12.88", "192.168.11.88", "192.168.13.88", "192.168.14.88"],
+    "CAMERA_SN": ["", "", "", ""],
+    "CAMERA_TYPE": ["LinearScan", "LinearScan", "LinearScan", "LinearScan"],
+    "CAMERA_PIXEL_FORMAT": ["Mono8", "Mono8", "Mono8", "Mono8"],
+    "CAMERA_TIMEOUT": [10000, 10000, 10000, 10000],
+    "CAMERA_IMAGE_WIDTH": [4096, 4096, 4096, 4096],
+    "CAMERA_IMAGE_HEIGHT": [6000, 6000, 6000, 6000],
+    "CAMERA_FPS": [3, 3, 3, 3],
+    "CAMERA_EXPOSURE": [80, 80, 70, 70],
+    "CAMERA_LINE_RATE": [12115, 12115, 12115, 12115],
+    "CAMERA_SOFT_TRIGGER_ENABLE": [true, true, true, true],
+    "CAMERA_TRIGGER_MODE": [1, 1, 1, 1],
+    "PRODUCT_LINE_CONFIG": {
+        "BOARD_TO_VIEW": [
+            [0], [1], [2], [3]
+        ],  
+        "VIEW_TO_BOARD": [
+            0, 1, 2, 3
+        ],
+        "TAERGET_IN_VIEW": [
+            1, 1, 1, 1
+        ]
+    },
+    "PRIVATED_ALGORITHM_FLOAT_PARAMS_CONFIG": {
+        "IS_SAVE_PROCESS_IMAGE": 1,
+        "BOX_BINARY_THRESHOLD": 30,
+        "FIND_LINE_GRAY_SCALE_THRESHOLD": 0.9,
+        "AVG_GRAY_THRESHOLD": 5000,
+        "MIN_GRAY_THRESHOLD": 5000,
+        "LINE_TO_LINE_Y_DISTANCE": 60
+    },
+    "PRIVATED_ALGORITHM_VECTOR_FLOAT_PARAMS_CONFIG": {
+        "NUM_CATEGORY": [
+            4, 4, 4, 4
+        ],
+        "ROI_RECT": [
+            1600,
+            900,
+            1200,
+            5550
+        ],
+        "DETECT_BOX_WIDTH": [
+            130
+        ],
+        "DETECT_BOX_OFFSET": [
+            0,
+            480,
+            1010
+        ],
+        "TEXT_PIECE_COUNT_X": [
+            270
+        ],
+        "TEXT_XY_OFFSET": [
+            20,
+            -15
+        ],
+        "SPACE_BETWEEN_TWO_PIECES": [
+            60
+        ],
+        "RADIUS_OF_SPACE_BETWEEN_TWO_PIECES": [
+            1.3
+        ],
+        "RADIUS_OF_STDDEV": [
+            1
+        ],
+        "DOUBLE_LINE_HEIGHT": [
+            13
+        ],
+        "CAPACITY": [
+            102
+        ],
+        "DEBUG_MODE": [
+            1
+        ],
+        "YOLO_CONF_THRESH": [
+            0.5, 0.5, 0.5, 0.5
+        ]
+    },
+    "work-station1": "1st Station"
+}

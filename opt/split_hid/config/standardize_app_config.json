@@ -1,0 +1,43 @@
+{
+    "standardize_app": {
+        "ClassificationResult": {
+            "Classifying": 0,
+            "Error": -1,
+            "Good": 1,
+            "defect1": "2",
+            "defect2": "3",
+            "defect3": "4",
+            "defect4": "5",
+            "defect5": "6"
+        },
+        "Comments": {
+            "defect1": "chipped",
+            "defect2": "shattered",
+            "defect3": "hidden scratch",
+            "defect4": "others"
+        },
+        "DetectorToCategory": [
+            [
+                "defect1",
+                "defect2",
+                "defect3",
+                "defect4"
+            ],[
+                "defect1",
+                "defect2",
+                "defect3",
+                "defect4"
+            ],[
+                "defect1",
+                "defect2",
+                "defect3",
+                "defect4"
+            ],[
+                "defect1",
+                "defect2",
+                "defect3",
+                "defect4"
+            ]
+        ]
+    }
+}

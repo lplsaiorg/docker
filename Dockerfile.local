@@ -1,0 +1,209 @@
+# =============================================================================
+# lpls 工业视觉应用 - 基于本地构建的 Docker 镜像
+# 使用本地已编译的 lpls 和 libalgo_lib.so，而不是在 Docker 中重新编译
+# =============================================================================
+#
+# 构建前提：
+#   1. 本地已编译：app/build/lpls 和 /opt/lib/libalgo_lib.so
+#   2. MVS_Linux_STD_V4.6.3_260205.zip  -> 海康威视 MVS SDK 安装包
+#
+# 构建命令: docker build -f Dockerfile.local -t lpls-app:latest .
+# =============================================================================
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Stage 1: 基础依赖镜像（可缓存）
+# ─────────────────────────────────────────────────────────────────────────────
+FROM ubuntu:22.04 AS base
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    TZ=Asia/Shanghai \
+    LANG=C.UTF-8
+
+# 切换国内镜像源（加速 apt 下载）
+RUN sed -i 's|http://archive.ubuntu.com|http://mirrors.aliyun.com|g' /etc/apt/sources.list && \
+    sed -i 's|http://security.ubuntu.com|http://mirrors.aliyun.com|g' /etc/apt/sources.list
+
+# 安装运行时库（不含开发工具）
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    # Python 和 pip（用于安装 OpenVINO）
+    python3 \
+    python3-pip \
+    # OpenCV 运行时 (精简后)
+    libopencv-core4.5d \
+    libopencv-imgproc4.5d \
+    libopencv-imgcodecs4.5d \
+    libopencv-videoio4.5d \
+    libopencv-calib3d4.5d \
+    libopencv-features2d4.5d \
+    libopencv-flann4.5d \
+    libopencv-contrib4.5d \
+    # Boost 运行时
+    libboost-system1.74.0 \
+    libboost-filesystem1.74.0 \
+    libboost-thread1.74.0 \
+    # OpenMP 运行时
+    libgomp1 \
+    # 基础工具
+    ca-certificates \
+    libssl3 \
+    libudev1 \
+    sqlite3 \
+    curl \
+    # 中文字体支持
+    fonts-wqy-zenhei \
+    && rm -rf /var/lib/apt/lists/*
+
+# 安装 OpenVINO（通过 pip，与本地 WSL2 环境一致）
+RUN pip3 install --index-url https://mirrors.aliyun.com/pypi/simple/ openvino==2026.0.0 2>/dev/null || \
+    pip3 install openvino==2026.0.0 && \
+    OPENVINO_PY=$(python3 -c "import openvino; print(openvino.__path__[0])") && \
+    OV_DEST="/opt/app/openvino/openvino_toolkit_ubuntu20_2025.0.0/runtime" && \
+    mkdir -p "${OV_DEST}/lib/intel64" "${OV_DEST}/include" && \
+    # 复制 .so 库文件
+    find "${OPENVINO_PY}/libs" -name "*.so*" -exec cp {} "${OV_DEST}/lib/intel64/" \; 2>/dev/null || true && \
+    # 如果 libs 子目录不存在，则在 Python 包目录直接找
+    find "${OPENVINO_PY}" -maxdepth 2 -name "libopenvino*.so*" -exec cp {} "${OV_DEST}/lib/intel64/" \; 2>/dev/null || true && \
+    # 复制 C++ 头文件
+    ( [ -d "${OPENVINO_PY}/include" ] && cp -r "${OPENVINO_PY}/include/"* "${OV_DEST}/include/" ) || true && \
+    # 创建无版本号的符号链接（供 CMake 链接）
+    cd "${OV_DEST}/lib/intel64" && \
+    for lib in libopenvino libopenvino_c libopenvino_ir_frontend; do \
+        VERSIONED=$(ls ${lib}.so.* 2>/dev/null | head -1) && \
+        [ -n "$VERSIONED" ] && ln -sf "$VERSIONED" "${lib}.so" || true; \
+    done && \
+    ldconfig && \
+    echo "[OK] OpenVINO 安装完成，版本: $(python3 -c 'import openvino; print(openvino.__version__)')"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Stage 2: 安装 MVS SDK
+# ─────────────────────────────────────────────────────────────────────────────
+FROM base AS mvs-installer
+
+WORKDIR /tmp
+
+# 安装 unzip 工具
+RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
+
+# ── 安装海康威视 MVS SDK ──
+COPY MVS_Linux_STD_V4.6.3_260205.zip /tmp/MVS_install.zip
+RUN unzip -p MVS_install.zip "MVS-4.6.3_x86_64_20260205.deb" > /tmp/MVS-4.6.3_x86_64_20260205.deb && \
+    dpkg -i /tmp/MVS-4.6.3_x86_64_20260205.deb && \
+    ldconfig && \
+    rm -f /tmp/MVS_install.zip /tmp/MVS-4.6.3_x86_64_20260205.deb && \
+    echo "[OK] MVS SDK 安装完成"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Stage 3: 运行时镜像（使用本地构建的资源）
+# ─────────────────────────────────────────────────────────────────────────────
+FROM base AS runtime
+
+WORKDIR /opt/app
+
+# 从 mvs-installer 复制 MVS SDK
+COPY --from=mvs-installer /opt/MVS/lib/64/ /opt/MVS/lib/64/
+
+# 复制本地构建的资源
+# 注意：这些文件需要在构建时存在于构建上下文中
+# 由于 .dockerignore 排除了 **/build/，需要从临时目录复制
+ARG LOCAL_LPLS_PATH=tmp-docker-build/app/build/lpls
+ARG LOCAL_ALGO_LIB_PATH=tmp-docker-build/opt/lib/libalgo_lib.so
+
+COPY ${LOCAL_LPLS_PATH} /opt/app/lpls
+COPY ${LOCAL_ALGO_LIB_PATH} /opt/lib/libalgo_lib.so
+
+# 复制 OpenVINO 运行时库
+COPY --from=base /opt/app/openvino/openvino_toolkit_ubuntu20_2025.0.0/runtime/lib/intel64/ \
+                 /opt/app/openvino/openvino_toolkit_ubuntu20_2025.0.0/runtime/lib/intel64/
+
+# 合并 ldconfig 调用，减少层数
+RUN echo "/opt/app/openvino/openvino_toolkit_ubuntu20_2025.0.0/runtime/lib/intel64" > /etc/ld.so.conf.d/openvino.conf && \
+    echo "/opt/MVS/lib/64" > /etc/ld.so.conf.d/mvs.conf && \
+    echo "/opt/lib" > /etc/ld.so.conf.d/custom.conf && \
+    ldconfig
+
+# 创建运行所需目录
+RUN mkdir -p /opt/config /var/log/lpls /opt/history /opt/split4 /opt/video
+
+# ── 写入数据库初始化 SQL ──
+RUN printf '%s\n' \
+    'CREATE TABLE IF NOT EXISTS alarm (uuid TEXT PRIMARY KEY, code TEXT, type TEXT, msg TEXT, start_time TEXT, end_time TEXT, ack_time TEXT, action TEXT, user TEXT, notes TEXT);' \
+    'CREATE TABLE IF NOT EXISTS report (time TEXT, prod TEXT, board TEXT, lot TEXT, total INTEGER DEFAULT 0, total_defect INTEGER DEFAULT 0);' \
+    'CREATE TABLE IF NOT EXISTS history (time TEXT, cameraid INTEGER, defectid INTEGER, file TEXT);' \
+    'CREATE TABLE IF NOT EXISTS prod (setting TEXT, prod TEXT);' \
+    'CREATE TABLE IF NOT EXISTS production_info (time TEXT, prod TEXT, lot TEXT, auto INTEGER DEFAULT 0, run INTEGER DEFAULT 0, display_mode TEXT);' \
+    'CREATE TABLE IF NOT EXISTS user (name TEXT PRIMARY KEY, pwd TEXT, role TEXT, pwd_time TEXT);' \
+    'CREATE TABLE IF NOT EXISTS apb_user (userid TEXT PRIMARY KEY, pwd TEXT, role TEXT, pwd_time TEXT, create_time TEXT, end_time TEXT, reminder TEXT, remark TEXT DEFAULT '"'"'1'"'"');' \
+    "INSERT OR IGNORE INTO user VALUES ('admin','lpls','admin','2026-01-01');" \
+    "INSERT OR IGNORE INTO user VALUES ('operator','lpls','operator','2026-01-01');" \
+    "INSERT OR IGNORE INTO apb_user VALUES ('admin','lpls','admin','2026-01-01','2026-01-01','2099-12-31','0','1');" \
+    "INSERT OR IGNORE INTO apb_user VALUES ('operator','lpls','operator','2026-01-01','2026-01-01','2099-12-31','0','1');" \
+    > /opt/app/init_db.sql
+
+# ── 写入容器入口脚本 ──
+RUN printf '%s\n' \
+    '#!/bin/bash' \
+    'set -e' \
+    '' \
+    '# 1. 检查数据库（使用挂载的本地数据库，不自动创建）' \
+    'DB=/opt/alarm_event.db' \
+    'if [ ! -f "$DB" ]; then' \
+    '  echo "[entrypoint][WARN] 未找到数据库文件: $DB"' \
+    '  echo "[entrypoint][WARN] 请挂载本地数据库: -v /宿主机/alarm_event.db:/opt/alarm_event.db"' \
+    '  echo "[entrypoint][WARN] 例如: -v /mnt/c/opt/alarm_event.db:/opt/alarm_event.db"' \
+    '  echo "[entrypoint][WARN] 将以无数据库模式启动（可能出错）"' \
+    'else' \
+    '  echo "[entrypoint] 使用本地数据库: $DB ($(wc -c < "$DB" 2>/dev/null || echo 0) bytes)"' \
+    '  # 补充缺失表（幂等，仅当数据库存在时）' \
+    '  sqlite3 "$DB" < /opt/app/init_db.sql 2>/dev/null || true' \
+    'fi' \
+    '' \
+    '# 2. 检查配置文件' \
+    'CFG=/opt/config/configuration.json' \
+    'if [ ! -f "$CFG" ]; then' \
+    '  echo "[entrypoint][WARN] 未找到 $CFG，请挂载 -v /宿主机/config:/opt/config"' \
+    '  echo "[entrypoint][WARN] 将以无配置文件模式启动（可能出错）"' \
+    'else' \
+    '  echo "[entrypoint] 配置文件: $CFG ($(wc -c < "$CFG") bytes)"' \
+    'fi' \
+    '' \
+    '# 3. 创建必要目录' \
+    'mkdir -p /opt/history/resultImage/bad /opt/history/resultImage/ok' \
+    'mkdir -p /opt/video /var/log/lpls' \
+    'mkdir -p /opt/history/data/定位A /opt/history/data/定位B' \
+    'mkdir -p /opt/history/data/AOI-A\(外\)-A1\(内\) /opt/history/data/AOI-A\(外\)-A2\(靠门\)' \
+    'mkdir -p /opt/history/data/AOI-B\(内\)-B1\(内\) /opt/history/data/AOI-B\(内\)-B2\(靠门\)' \
+    '' \
+    '# 4. 修复 Split4 calib_distort 路径问题' \
+    '# 应用查找 /opt/app/split4/calib/，但挂载的是 /opt/split4/calib/' \
+    'if [ -d "/opt/split4/calib" ] && [ ! -d "/opt/app/split4/calib" ]; then' \
+    '  echo "[entrypoint] 复制 Split4 calib 配置文件..."' \
+    '  mkdir -p /opt/app/split4/calib' \
+    '  cp -r /opt/split4/calib/* /opt/app/split4/calib/ 2>/dev/null || true' \
+    '  echo "[entrypoint] Split4 calib 配置文件已复制"' \
+    'fi' \
+    '' \
+    '# 5. 启动应用' \
+    'echo "[entrypoint] 启动: $*"' \
+    'exec "$@"' \
+    > /opt/app/entrypoint.sh && \
+    chmod +x /opt/app/entrypoint.sh && \
+    echo "[OK] entrypoint.sh 创建完成"
+
+# 声明可挂载的卷
+VOLUME ["/opt/config", "/opt/video", "/opt/history", "/opt/split4", "/opt/alarm_event.db"]
+
+EXPOSE 8080
+
+# 健康检查已禁用：避免健康检查误判导致容器被终止
+# 应用初始化包括PLC连接、相机初始化等，健康检查可能误判
+# 如需启用，可在 docker run 时使用 --health-cmd 参数
+# HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=5 \
+#     CMD curl -sf http://localhost:8080/get_run_status > /dev/null || exit 1
+
+ENTRYPOINT ["/opt/app/entrypoint.sh"]
+# 默认启动参数：
+#   注意：不使用 -a 参数（默认 localhost），使用 -a 0.0.0.0 会导致崩溃
+#   -c mock     mock 相机模式（生产用 haikang）
+#   -l 4        日志级别 INFO
+#   -o 1        写文件（/opt/trace.log）
+CMD ["./lpls", "-p", "8080", "-c", "mock", "-l", "4", "-o", "1"]

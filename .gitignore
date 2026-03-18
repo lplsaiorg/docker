@@ -1,0 +1,46 @@
+opt/*/trace.log
+*.log
+
+# 大文件 - Docker 镜像和压缩包
+*.tar
+*.tar.gz
+*.zip
+MVS_Linux_STD_V4.6.3_260205.zip
+
+# Docker 镜像备份文件（所有位置）
+**/lpls-app-*.tar
+**/*.tar
+opt/**/*.tar
+
+# 临时文件
+tmp-docker-build/
+*.tmp
+
+# 构建目录 - 忽略所有 build 和 build-* 目录
+**/build/
+**/build-*/
+# 具体路径（确保覆盖）
+app/build/
+app/build-dbg/
+server/build/
+server/build-*/
+loc_and_aoi/build/
+loc_and_aoi/build-*/
+split_hid/build/
+split_hid/build-*/
+whole_hid/build/
+whole_hid/build-*/
+# CMake 生成的文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+# 编译产物（对象文件、库文件等）
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+# 注意：如果需要跟踪可执行文件，可以添加例外规则
+# 例如：!app/build/lpls

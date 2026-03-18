@@ -1,0 +1,46 @@
+# 忽略构建产物（减小 build context，但 Dockerfile 中 COPY 时需确保源码已存在）
+**/build/
+**/build-linux/
+**/cmake-build-*/
+**/*.o
+**/*.a
+**/.cache/
+# 允许 tmp-docker-build 目录（用于本地构建的 Docker 镜像）
+!tmp-docker-build/
+!tmp-docker-build/**
+
+# 忽略调试文件
+**/*.log
+
+# 忽略 Windows 特定文件
+**/.vs/
+**/CMakeSettings.json
+**/*.sln
+**/*.vcxproj
+**/build_windows/
+
+# 忽略版本控制
+**/.git/
+**/.gitignore
+
+# 忽略 IDE 配置
+**/.vscode/
+**/.idea/
+
+# 忽略临时文件
+**/*.tmp
+**/*.bak
+**/*.swp
+**/~*
+
+# 忽略文档
+**/README.md
+
+# 忽略 Windows 本地工具脚本（不需要打包进 Docker）
+wsl2-*.ps1
+wsl2-*.bat
+wsl2-*.sh
+setup-wsl-dev.sh
+install-openvino.sh
+fix-headers.sh
+rewrite-safe-queue.sh

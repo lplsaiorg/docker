@@ -1,0 +1,62 @@
+{
+    "standardize_app": {
+        "ClassificationResult": {
+            "Classifying": 0,
+            "Error": -1,
+            "Good": 1,
+            "defect1": "2",
+            "defect2": "3",
+            "defect3": "4",
+            "defect4": "5",
+            "defect5": "6",
+            "defect6": "7",
+            "defect7": "8",
+            "defect8": "9",
+            "defect9": "10"
+
+        },
+        "Comments": {
+            "defect1": "chipped edge",
+            "defect2": "fragmented",
+            "defect3": "light source fragment",
+            "defect4": "AI hidden crack",
+            "defect5": "AI chipped edge",
+            "defect6": "AI fragmented",
+            "defect7": "AI edge hidden crack",
+            "defect8": "stretch plate",
+            "defect9": "half-broken plate"
+
+        },
+        "DetectorToCategory": [
+            [
+                "defect1",
+                "defect2",
+                "defect3",
+                "defect4",
+                "defect5"
+            ],[
+                "defect1",
+                "defect2",
+                "defect3",
+                "defect4",
+                "defect5",
+                "defect6",
+                "defect7",
+                "defect8",
+                "defect9"
+
+            ],[
+                "defect1",
+                "defect2",
+                "defect3",
+                "defect4",
+                "defect5",
+                "defect6",
+                "defect7",
+                "defect8",
+                "defect9"
+
+            ]
+        ]
+    }
+}
